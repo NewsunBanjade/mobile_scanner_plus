@@ -44,7 +44,9 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
     var symbologies:[VNBarcodeSymbology] = []
 
     var position = AVCaptureDevice.Position.back
-    
+
+    var useOcr: Bool = false
+
     var standardZoomFactor: CGFloat = 1
 
 #if os(iOS)
@@ -183,6 +185,51 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
                 let imageRequestHandler = VNImageRequestHandler(cgImage: currentImage)
                 
                 do {
+                    if self.useOcr {
+#if os(iOS)
+                        self.processTextRecognition(currentImage: currentImage) { [weak self] textBlocks in
+                            self?.imagesCurrentlyBeingProcessed = false
+
+                            if textBlocks.isEmpty {
+                                return
+                            }
+
+                            var bytes: FlutterStandardTypedData? = nil
+
+                            if MobileScannerPlugin.returnImage,
+                               let imageBytes = currentImage.jpegData(compressionQuality: 0.8) {
+                                bytes = FlutterStandardTypedData(bytes: imageBytes)
+                            }
+
+                            DispatchQueue.main.async {
+                                let imageData: [String: Any?] = [
+                                    "bytes": bytes,
+                                    "width": Double(min(currentImage.width, currentImage.height)),
+                                    "height": Double(max(currentImage.width, currentImage.height)),
+                                ]
+
+                                self?.sink?([
+                                    "name": "barcode",
+                                    "image": imageData,
+                                    "data": textBlocks,
+                                ])
+                            }
+                        } onError: { [weak self] error in
+                            self?.imagesCurrentlyBeingProcessed = false
+                            DispatchQueue.main.async {
+                                self?.sink?(FlutterError(
+                                    code: MobileScannerErrorCodes.BARCODE_ERROR,
+                                    message: error.localizedDescription,
+                                    details: nil
+                                ))
+                            }
+                        }
+#else
+                        self.imagesCurrentlyBeingProcessed = false
+#endif
+                        return
+                    }
+
                     let barcodeRequest: VNDetectBarcodesRequest = VNDetectBarcodesRequest(completionHandler: { [weak self] (request, error) in
                         self?.imagesCurrentlyBeingProcessed = false
 
@@ -270,6 +317,108 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
             }
         }
     }
+
+#if os(iOS)
+    private func processTextRecognition(currentImage: CGImage, completion: @escaping ([[String: Any?]]) -> Void, onError: @escaping (Error) -> Void) {
+        guard #available(iOS 13.0, *) else {
+            completion([])
+            return
+        }
+
+        let imageWidth = CGFloat(currentImage.width)
+        let imageHeight = CGFloat(currentImage.height)
+
+        let request = VNRecognizeTextRequest { [weak self] request, error in
+            if let error {
+                onError(error)
+                return
+            }
+
+            guard let self else {
+                completion([])
+                return
+            }
+
+            guard let observations = request.results as? [VNRecognizedTextObservation] else {
+                completion([])
+                return
+            }
+
+            let mapped = observations.compactMap { observation -> [String: Any?]? in
+                guard let topCandidate = observation.topCandidates(1).first else {
+                    return nil
+                }
+
+                let frame = self.pixelFrame(fromNormalized: observation.boundingBox, imageWidth: imageWidth, imageHeight: imageHeight)
+
+                if !self.shouldIncludeTextBlock(frame, imageWidth: imageWidth, imageHeight: imageHeight) {
+                    return nil
+                }
+
+                return self.toTextBarcodeMap(text: topCandidate.string, frame: frame)
+            }
+
+            completion(mapped)
+        }
+
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = true
+
+        do {
+            try VNImageRequestHandler(cgImage: currentImage).perform([request])
+        } catch {
+            onError(error)
+        }
+    }
+
+    private func pixelFrame(fromNormalized normalizedRect: CGRect, imageWidth: CGFloat, imageHeight: CGFloat) -> CGRect {
+        return CGRect(
+            x: normalizedRect.minX * imageWidth,
+            y: (1 - normalizedRect.maxY) * imageHeight,
+            width: normalizedRect.width * imageWidth,
+            height: normalizedRect.height * imageHeight
+        )
+    }
+
+    private func shouldIncludeTextBlock(_ frame: CGRect, imageWidth: CGFloat, imageHeight: CGFloat) -> Bool {
+        guard let scanWindow else {
+            return true
+        }
+
+        let pixelRect = CGRect(
+            x: scanWindow.minX * imageWidth,
+            y: (1 - scanWindow.maxY) * imageHeight,
+            width: scanWindow.width * imageWidth,
+            height: scanWindow.height * imageHeight
+        )
+
+        return pixelRect.intersects(frame)
+    }
+
+    private func toTextBarcodeMap(text: String, frame: CGRect) -> [String: Any?] {
+        let corners: [[String: CGFloat]] = [
+            ["x": frame.minX, "y": frame.minY],
+            ["x": frame.maxX, "y": frame.minY],
+            ["x": frame.maxX, "y": frame.maxY],
+            ["x": frame.minX, "y": frame.maxY],
+        ]
+
+        let rawBytes = FlutterStandardTypedData(bytes: Data(text.utf8))
+
+        return [
+            "corners": corners,
+            "displayValue": text,
+            "format": -1,
+            "rawBytes": rawBytes,
+            "rawValue": text,
+            "size": [
+                "width": frame.width,
+                "height": frame.height,
+            ],
+            "type": 7,
+        ]
+    }
+#endif
     
     func checkPermission(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) {
         if #available(iOS 12.0, macOS 10.14, *) {
@@ -374,6 +523,17 @@ public class MobileScannerPlugin: NSObject, FlutterPlugin, FlutterStreamHandler,
         }()
         symbologies = argReader.toSymbology()
         MobileScannerPlugin.returnImage = argReader.bool(key: "returnImage") ?? false
+        useOcr = argReader.bool(key: "useOcr") ?? false
+
+    #if os(iOS)
+        if #available(iOS 13.0, *) {
+            // Vision text recognition is available.
+        } else {
+            useOcr = false
+        }
+    #else
+        useOcr = false
+    #endif
 
         timeoutSeconds = Double(timeoutMs) / 1000.0
         detectionSpeed = DetectionSpeed(rawValue: speed)!

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/torch_state.dart';
+import 'package:mobile_scanner_plus/src/enums/torch_state.dart';
 
 void main() {
   group('TorchState tests', () {

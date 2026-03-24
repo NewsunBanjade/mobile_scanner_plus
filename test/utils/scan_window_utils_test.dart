@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/utils/scan_window_utils.dart';
+import 'package:mobile_scanner_plus/src/utils/scan_window_utils.dart';
 
 void main() {
   group('calculateBoxFitRatio', () {

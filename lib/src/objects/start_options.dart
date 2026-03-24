@@ -1,9 +1,9 @@
 import 'dart:ui';
 
-import 'package:mobile_scanner/src/enums/barcode_format.dart';
-import 'package:mobile_scanner/src/enums/camera_facing.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/enums/detection_speed.dart';
+import 'package:mobile_scanner_plus/src/enums/barcode_format.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_facing.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/enums/detection_speed.dart';
 
 /// This class defines the different start options for the mobile scanner.
 class StartOptions {
@@ -19,6 +19,7 @@ class StartOptions {
     required this.torchEnabled,
     required this.invertImage,
     required this.autoZoom,
+    this.useOcr = false,
     required this.initialZoom,
   });
 
@@ -68,6 +69,13 @@ class StartOptions {
   /// Currently only supported on iOS, MacOS and Android.
   final double? initialZoom;
 
+  /// Whether OCR mode is enabled.
+  ///
+  /// If this is true, text recognition is used instead of barcode detection.
+  ///
+  /// Currently only supported on Android and iOS.
+  final bool useOcr;
+
   /// Converts this object to a map.
   Map<String, Object?> toMap() {
     return <String, Object?>{
@@ -86,6 +94,7 @@ class StartOptions {
       'torch': torchEnabled,
       'invertImage': invertImage,
       'autoZoom': autoZoom,
+      'useOcr': useOcr,
       'initialZoom': initialZoom,
     };
   }

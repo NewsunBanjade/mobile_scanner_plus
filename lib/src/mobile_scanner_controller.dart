@@ -8,19 +8,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 // ignore: unnecessary_import needed for older Flutter sdk's
 import 'package:meta/meta.dart';
-import 'package:mobile_scanner/src/enums/barcode_format.dart';
-import 'package:mobile_scanner/src/enums/camera_facing.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/enums/detection_speed.dart';
-import 'package:mobile_scanner/src/enums/mobile_scanner_error_code.dart';
-import 'package:mobile_scanner/src/enums/torch_state.dart';
-import 'package:mobile_scanner/src/method_channel/mobile_scanner_method_channel.dart';
-import 'package:mobile_scanner/src/mobile_scanner_exception.dart';
-import 'package:mobile_scanner/src/mobile_scanner_platform_interface.dart';
-import 'package:mobile_scanner/src/objects/barcode_capture.dart';
-import 'package:mobile_scanner/src/objects/mobile_scanner_state.dart';
-import 'package:mobile_scanner/src/objects/start_options.dart';
-import 'package:mobile_scanner/src/objects/switch_camera_option.dart';
+import 'package:mobile_scanner_plus/src/enums/barcode_format.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_facing.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/enums/detection_speed.dart';
+import 'package:mobile_scanner_plus/src/enums/mobile_scanner_error_code.dart';
+import 'package:mobile_scanner_plus/src/enums/torch_state.dart';
+import 'package:mobile_scanner_plus/src/method_channel/mobile_scanner_method_channel.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_exception.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_platform_interface.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode_capture.dart';
+import 'package:mobile_scanner_plus/src/objects/mobile_scanner_state.dart';
+import 'package:mobile_scanner_plus/src/objects/start_options.dart';
+import 'package:mobile_scanner_plus/src/objects/switch_camera_option.dart';
 
 /// The controller for the [MobileScanner] widget.
 class MobileScannerController extends ValueNotifier<MobileScannerState> {
@@ -37,6 +37,7 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
     this.torchEnabled = false,
     this.invertImage = false,
     this.autoZoom = false,
+    this.useOcr = false,
     this.initialZoom,
   }) : detectionTimeoutMs =
            detectionSpeed == DetectionSpeed.normal ? detectionTimeoutMs : 0,
@@ -127,6 +128,13 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
   ///
   /// Only supported on Android.
   final bool autoZoom;
+
+  /// Whether OCR mode is enabled.
+  ///
+  /// If true, text recognition is used instead of barcode detection.
+  ///
+  /// Only supported on Android and iOS.
+  final bool useOcr;
 
   /// The initial zoom scale for the camera.
   ///
@@ -459,6 +467,7 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
       torchEnabled: torchEnabled,
       invertImage: invertImage,
       autoZoom: autoZoom,
+      useOcr: useOcr,
       initialZoom: initialZoom,
     );
 

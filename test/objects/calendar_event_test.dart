@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/calendar_event.dart';
+import 'package:mobile_scanner_plus/src/objects/calendar_event.dart';
 
 void main() {
   group('$CalendarEvent tests', () {

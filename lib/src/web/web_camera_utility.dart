@@ -1,8 +1,8 @@
 import 'dart:js_interop';
 import 'dart:ui';
 
-import 'package:mobile_scanner/src/objects/barcode.dart';
-import 'package:mobile_scanner/src/web/media_track_extension.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode.dart';
+import 'package:mobile_scanner_plus/src/web/media_track_extension.dart';
 import 'package:web/web.dart' as web;
 
 /// Returns true if the video stream should be mirrored horizontally.

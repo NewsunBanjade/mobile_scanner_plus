@@ -1,5 +1,5 @@
-name: mobile_scanner
-description: A universal Flutter barcode and QR code scanner using CameraX/ML Kit for Android, AVFoundation/Apple Vision for iOS & macOS, and ZXing for web.
+name: mobile_scanner_plus
+description: A universal Flutter barcode,QR and OCR code scanner using CameraX/ML Kit for Android, AVFoundation/Apple Vision for iOS & macOS, and ZXing for web.
 version: 7.2.0
 repository: https://github.com/juliansteenbakker/mobile_scanner
 

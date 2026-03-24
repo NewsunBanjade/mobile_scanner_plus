@@ -3,20 +3,21 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile_scanner/src/method_channel/mobile_scanner_method_channel.dart';
-import 'package:mobile_scanner/src/mobile_scanner_controller.dart';
-import 'package:mobile_scanner/src/mobile_scanner_exception.dart';
-import 'package:mobile_scanner/src/mobile_scanner_platform_interface.dart';
-import 'package:mobile_scanner/src/mobile_scanner_preview.dart';
-import 'package:mobile_scanner/src/objects/barcode_capture.dart';
-import 'package:mobile_scanner/src/objects/mobile_scanner_state.dart';
-import 'package:mobile_scanner/src/utils/scan_window_utils.dart';
+import 'package:mobile_scanner_plus/src/method_channel/mobile_scanner_method_channel.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_controller.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_exception.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_platform_interface.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_preview.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode_capture.dart';
+import 'package:mobile_scanner_plus/src/objects/mobile_scanner_state.dart';
+import 'package:mobile_scanner_plus/src/utils/scan_window_utils.dart';
 
 /// This widget displays a live camera preview for the barcode scanner.
 class MobileScanner extends StatefulWidget {
   /// Create a new [MobileScanner] using the provided [controller].
   const MobileScanner({
     this.controller,
+    this.useOcr = false,
     this.onDetect,
     this.onDetectError = _onDetectErrorHandler,
     this.fit = BoxFit.cover,
@@ -32,6 +33,15 @@ class MobileScanner extends StatefulWidget {
 
   /// The controller for the camera preview.
   final MobileScannerController? controller;
+
+  /// Whether OCR mode is enabled.
+  ///
+  /// If true, text recognition is used instead of barcode detection.
+  ///
+  /// This is only applied when [controller] is null.
+  ///
+  /// Defaults to false.
+  final bool useOcr;
 
   /// The function that signals when new codes were detected by the
   /// [controller].
@@ -173,7 +183,8 @@ class _MobileScannerState extends State<MobileScanner>
   StreamSubscription<BarcodeCapture>? _subscription;
 
   Future<void> _initializeController() async {
-    controller = widget.controller ?? MobileScannerController();
+    controller =
+        widget.controller ?? MobileScannerController(useOcr: widget.useOcr);
 
     controller.attach();
     // If debug mode is enabled, stop the controller first before starting it.

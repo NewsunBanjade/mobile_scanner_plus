@@ -175,6 +175,7 @@ class MobileScannerHandler(
         val timeout: Int = call.argument<Int>("timeout") ?: 250
         val cameraResolutionValues: List<Int>? = call.argument<List<Int>>("cameraResolution")
         val autoZoom: Boolean = call.argument<Boolean>("autoZoom") ?: false
+        val useOcr: Boolean = call.argument<Boolean>("useOcr") ?: false
         val cameraResolution: Size? = if (cameraResolutionValues != null) {
             Size(cameraResolutionValues[0], cameraResolutionValues[1])
         } else {
@@ -183,7 +184,11 @@ class MobileScannerHandler(
         val invertImage: Boolean = call.argument<Boolean>("invertImage") ?: false
         val initialZoom: Double? = call.argument<Double?>("initialZoom")
 
-        val barcodeScannerOptions: BarcodeScannerOptions? = buildBarcodeScannerOptions(formats, autoZoom)
+        val barcodeScannerOptions: BarcodeScannerOptions? = if (useOcr) {
+            null
+        } else {
+            buildBarcodeScannerOptions(formats, autoZoom)
+        }
 
         val position = MobileScannerCameraLensSelector.selectCamera(cameraManager, facing, lensType)
 
@@ -252,6 +257,7 @@ class MobileScannerHandler(
             timeout.toLong(),
             cameraResolution,
             invertImage,
+            useOcr,
             initialZoom
         )
     }

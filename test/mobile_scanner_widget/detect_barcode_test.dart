@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:mobile_scanner_plus/mobile_scanner.dart';
 
 // TODO(navaronbracke): add test for when controller is provided to widget
 // (detect barcodes / dispose controller)
@@ -10,6 +10,23 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('useOcr is forwarded to the internal controller start options', (
+    tester,
+  ) async {
+    final fakePlatform = FakeMobileScannerPlatform();
+
+    MobileScannerPlatform.instance = fakePlatform;
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: MobileScanner(useOcr: true)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(fakePlatform.lastStartOptions?.useOcr, isTrue);
+  });
 
   testWidgets('onDetect is notified of scanned barcodes', (
     tester,
@@ -48,6 +65,8 @@ class FakeMobileScannerPlatform extends MobileScannerPlatform {
   final StreamController<BarcodeCapture> _barcodeStreamController =
       StreamController<BarcodeCapture>.broadcast();
 
+  StartOptions? lastStartOptions;
+
   @override
   Stream<BarcodeCapture?> get barcodesStream => _barcodeStreamController.stream;
 
@@ -60,6 +79,8 @@ class FakeMobileScannerPlatform extends MobileScannerPlatform {
 
   @override
   Future<MobileScannerViewAttributes> start(StartOptions startOptions) {
+    lastStartOptions = startOptions;
+
     return Future.value(
       const MobileScannerViewAttributes(
         cameraDirection: CameraFacing.back,
@@ -74,6 +95,9 @@ class FakeMobileScannerPlatform extends MobileScannerPlatform {
   Widget buildCameraView() {
     return const SizedBox.square(dimension: 100);
   }
+
+  @override
+  Future<void> stop({bool force = false}) async {}
 
   void addBarcode(BarcodeCapture barcodeCapture) {
     _barcodeStreamController.add(barcodeCapture);

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:mobile_scanner_plus/mobile_scanner.dart';
 
 /// This widget represents an overlay that paints the bounding boxes of detected
 /// barcodes.

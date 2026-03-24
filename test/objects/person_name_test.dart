@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/person_name.dart';
+import 'package:mobile_scanner_plus/src/objects/person_name.dart';
 
 void main() {
   group('$PersonName tests', () {

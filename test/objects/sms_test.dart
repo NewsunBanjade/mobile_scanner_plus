@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/sms.dart';
+import 'package:mobile_scanner_plus/src/objects/sms.dart';
 
 void main() {
   group('$SMS tests', () {

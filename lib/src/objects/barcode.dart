@@ -4,18 +4,18 @@ library;
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:mobile_scanner/src/enums/barcode_format.dart';
-import 'package:mobile_scanner/src/enums/barcode_type.dart';
-import 'package:mobile_scanner/src/objects/barcode_bytes.dart';
-import 'package:mobile_scanner/src/objects/calendar_event.dart';
-import 'package:mobile_scanner/src/objects/contact_info.dart';
-import 'package:mobile_scanner/src/objects/driver_license.dart';
-import 'package:mobile_scanner/src/objects/email.dart';
-import 'package:mobile_scanner/src/objects/geo_point.dart';
-import 'package:mobile_scanner/src/objects/phone.dart';
-import 'package:mobile_scanner/src/objects/sms.dart';
-import 'package:mobile_scanner/src/objects/url_bookmark.dart';
-import 'package:mobile_scanner/src/objects/wifi.dart';
+import 'package:mobile_scanner_plus/src/enums/barcode_format.dart';
+import 'package:mobile_scanner_plus/src/enums/barcode_type.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode_bytes.dart';
+import 'package:mobile_scanner_plus/src/objects/calendar_event.dart';
+import 'package:mobile_scanner_plus/src/objects/contact_info.dart';
+import 'package:mobile_scanner_plus/src/objects/driver_license.dart';
+import 'package:mobile_scanner_plus/src/objects/email.dart';
+import 'package:mobile_scanner_plus/src/objects/geo_point.dart';
+import 'package:mobile_scanner_plus/src/objects/phone.dart';
+import 'package:mobile_scanner_plus/src/objects/sms.dart';
+import 'package:mobile_scanner_plus/src/objects/url_bookmark.dart';
+import 'package:mobile_scanner_plus/src/objects/wifi.dart';
 
 /// Represents a single recognized barcode and its value.
 class Barcode {

@@ -1,15 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/camera_facing.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/enums/mobile_scanner_error_code.dart';
-import 'package:mobile_scanner/src/enums/torch_state.dart';
-import 'package:mobile_scanner/src/mobile_scanner_controller.dart';
-import 'package:mobile_scanner/src/mobile_scanner_exception.dart';
-import 'package:mobile_scanner/src/mobile_scanner_platform_interface.dart';
-import 'package:mobile_scanner/src/mobile_scanner_view_attributes.dart';
-import 'package:mobile_scanner/src/objects/barcode_capture.dart';
-import 'package:mobile_scanner/src/objects/start_options.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_facing.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/enums/mobile_scanner_error_code.dart';
+import 'package:mobile_scanner_plus/src/enums/torch_state.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_controller.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_exception.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_platform_interface.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_view_attributes.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode_capture.dart';
+import 'package:mobile_scanner_plus/src/objects/start_options.dart';
 
 // TODO(navaronbracke): add more tests for switchCamera
 // - toggle direction, select camera, walk lenses

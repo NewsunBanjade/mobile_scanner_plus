@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/barcode_format.dart';
-import 'package:mobile_scanner/src/enums/camera_facing.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/enums/detection_speed.dart';
-import 'package:mobile_scanner/src/objects/start_options.dart';
+import 'package:mobile_scanner_plus/src/enums/barcode_format.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_facing.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/enums/detection_speed.dart';
+import 'package:mobile_scanner_plus/src/objects/start_options.dart';
 
 void main() {
   group('StartOptions tests', () {
@@ -20,6 +20,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: null,
       );
 
@@ -34,6 +35,7 @@ void main() {
         'torch': false,
         'invertImage': false,
         'autoZoom': false,
+        'useOcr': false,
         'initialZoom': null,
       });
     });
@@ -50,6 +52,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: null,
       );
 
@@ -70,6 +73,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: null,
       );
 
@@ -90,6 +94,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: null,
       );
 
@@ -113,6 +118,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: null,
       );
 
@@ -134,6 +140,7 @@ void main() {
           torchEnabled: false,
           invertImage: false,
           autoZoom: false,
+          useOcr: false,
           initialZoom: null,
         );
 
@@ -161,6 +168,7 @@ void main() {
         torchEnabled: false,
         invertImage: false,
         autoZoom: false,
+        useOcr: false,
         initialZoom: 2,
       );
 
@@ -182,6 +190,7 @@ void main() {
           torchEnabled: false,
           invertImage: false,
           autoZoom: false,
+          useOcr: false,
           initialZoom: null,
         );
 
@@ -200,9 +209,27 @@ void main() {
     test('toMap handles boolean flags correctly', () {
       // Test representative combinations rather than all 16 permutations
       const testCases = [
-        (returnImage: true, torch: true, invertImage: true, autoZoom: true),
-        (returnImage: false, torch: false, invertImage: false, autoZoom: false),
-        (returnImage: true, torch: false, invertImage: true, autoZoom: false),
+        (
+          returnImage: true,
+          torch: true,
+          invertImage: true,
+          autoZoom: true,
+          useOcr: true,
+        ),
+        (
+          returnImage: false,
+          torch: false,
+          invertImage: false,
+          autoZoom: false,
+          useOcr: false,
+        ),
+        (
+          returnImage: true,
+          torch: false,
+          invertImage: true,
+          autoZoom: false,
+          useOcr: true,
+        ),
       ];
 
       for (final testCase in testCases) {
@@ -217,6 +244,7 @@ void main() {
           torchEnabled: testCase.torch,
           invertImage: testCase.invertImage,
           autoZoom: testCase.autoZoom,
+          useOcr: testCase.useOcr,
           initialZoom: null,
         );
 
@@ -226,7 +254,29 @@ void main() {
         expect(map['torch'], testCase.torch);
         expect(map['invertImage'], testCase.invertImage);
         expect(map['autoZoom'], testCase.autoZoom);
+        expect(map['useOcr'], testCase.useOcr);
       }
+    });
+
+    test('toMap includes useOcr when provided', () {
+      const options = StartOptions(
+        cameraDirection: CameraFacing.back,
+        cameraLensType: CameraLensType.any,
+        cameraResolution: null,
+        detectionSpeed: DetectionSpeed.normal,
+        detectionTimeoutMs: 250,
+        formats: [],
+        returnImage: false,
+        torchEnabled: false,
+        invertImage: false,
+        autoZoom: false,
+        useOcr: true,
+        initialZoom: null,
+      );
+
+      final map = options.toMap();
+
+      expect(map['useOcr'], true);
     });
   });
 }

@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/address_type.dart';
-import 'package:mobile_scanner/src/enums/email_type.dart';
-import 'package:mobile_scanner/src/enums/phone_type.dart';
-import 'package:mobile_scanner/src/objects/address.dart';
-import 'package:mobile_scanner/src/objects/contact_info.dart';
-import 'package:mobile_scanner/src/objects/email.dart';
-import 'package:mobile_scanner/src/objects/person_name.dart';
-import 'package:mobile_scanner/src/objects/phone.dart';
+import 'package:mobile_scanner_plus/src/enums/address_type.dart';
+import 'package:mobile_scanner_plus/src/enums/email_type.dart';
+import 'package:mobile_scanner_plus/src/enums/phone_type.dart';
+import 'package:mobile_scanner_plus/src/objects/address.dart';
+import 'package:mobile_scanner_plus/src/objects/contact_info.dart';
+import 'package:mobile_scanner_plus/src/objects/email.dart';
+import 'package:mobile_scanner_plus/src/objects/person_name.dart';
+import 'package:mobile_scanner_plus/src/objects/phone.dart';
 
 void main() {
   group('$ContactInfo tests', () {

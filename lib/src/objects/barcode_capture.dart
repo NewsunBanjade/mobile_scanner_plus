@@ -4,7 +4,7 @@ library;
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:mobile_scanner/src/objects/barcode.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode.dart';
 
 /// This class represents a scanned barcode.
 class BarcodeCapture {

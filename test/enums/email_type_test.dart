@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/email_type.dart';
+import 'package:mobile_scanner_plus/src/enums/email_type.dart';
 
 void main() {
   group('EmailType tests', () {

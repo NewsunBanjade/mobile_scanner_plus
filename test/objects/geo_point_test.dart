@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/geo_point.dart';
+import 'package:mobile_scanner_plus/src/objects/geo_point.dart';
 
 void main() {
   group('$GeoPoint tests', () {

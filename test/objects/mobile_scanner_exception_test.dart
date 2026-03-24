@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/mobile_scanner_error_code.dart';
-import 'package:mobile_scanner/src/mobile_scanner_exception.dart';
+import 'package:mobile_scanner_plus/src/enums/mobile_scanner_error_code.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_exception.dart';
 
 void main() {
   group('$MobileScannerException tests', () {

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/camera_facing.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/objects/switch_camera_option.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_facing.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/objects/switch_camera_option.dart';
 
 void main() {
   group('SwitchCameraOption tests', () {

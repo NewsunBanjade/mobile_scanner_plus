@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/encryption_type.dart';
-import 'package:mobile_scanner/src/objects/wifi.dart';
+import 'package:mobile_scanner_plus/src/enums/encryption_type.dart';
+import 'package:mobile_scanner_plus/src/objects/wifi.dart';
 
 void main() {
   group('$WiFi tests', () {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/driver_license.dart';
+import 'package:mobile_scanner_plus/src/objects/driver_license.dart';
 
 void main() {
   group('$DriverLicense tests', () {

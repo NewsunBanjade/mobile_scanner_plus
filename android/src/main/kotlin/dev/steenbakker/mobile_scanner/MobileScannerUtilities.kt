@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.graphics.YuvImage
 import android.media.Image
 import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.text.Text
 import java.io.ByteArrayOutputStream
 
 fun Image.toByteArray(): ByteArray {
@@ -44,6 +45,17 @@ val Barcode.data: Map<String, Any?>
         "type" to valueType,
         "url" to url?.data,
         "wifi" to wifi?.data,
+    )
+
+val Text.TextBlock.data: Map<String, Any?>
+    get() = mapOf(
+        "corners" to cornerPoints?.map { corner -> corner.data },
+        "displayValue" to text,
+        "format" to -1,
+        "rawBytes" to text.toByteArray(Charsets.UTF_8),
+        "rawValue" to text,
+        "size" to boundingBox?.size,
+        "type" to 7,
     )
 
 private val Point.data: Map<String, Double>

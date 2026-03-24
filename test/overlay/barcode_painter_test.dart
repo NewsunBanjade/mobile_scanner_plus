@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/overlay/barcode_painter.dart';
+import 'package:mobile_scanner_plus/src/overlay/barcode_painter.dart';
 
 void main() {
   testWidgets('BarcodePainter draws barcode outline and text correctly', (

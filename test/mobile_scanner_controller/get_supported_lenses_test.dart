@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/camera_lens_type.dart';
-import 'package:mobile_scanner/src/enums/mobile_scanner_error_code.dart';
-import 'package:mobile_scanner/src/mobile_scanner_controller.dart';
-import 'package:mobile_scanner/src/mobile_scanner_exception.dart';
-import 'package:mobile_scanner/src/mobile_scanner_platform_interface.dart';
+import 'package:mobile_scanner_plus/src/enums/camera_lens_type.dart';
+import 'package:mobile_scanner_plus/src/enums/mobile_scanner_error_code.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_controller.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_exception.dart';
+import 'package:mobile_scanner_plus/src/mobile_scanner_platform_interface.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

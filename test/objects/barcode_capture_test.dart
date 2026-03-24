@@ -2,8 +2,8 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/objects/barcode.dart';
-import 'package:mobile_scanner/src/objects/barcode_capture.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode.dart';
+import 'package:mobile_scanner_plus/src/objects/barcode_capture.dart';
 
 void main() {
   group('$BarcodeCapture tests', () {

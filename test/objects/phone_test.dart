@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile_scanner/src/enums/phone_type.dart';
-import 'package:mobile_scanner/src/objects/phone.dart';
+import 'package:mobile_scanner_plus/src/enums/phone_type.dart';
+import 'package:mobile_scanner_plus/src/objects/phone.dart';
 
 void main() {
   group('$Phone tests', () {
